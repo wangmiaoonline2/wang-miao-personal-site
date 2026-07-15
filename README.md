@@ -1,6 +1,6 @@
 # 王淼个人网站
 
-使用 Next.js 与 Tailwind CSS 构建的个人品牌静态网站。项目不依赖数据库、登录、支付或特定云平台。
+使用 React + Vite 构建的个人品牌静态网站。项目不依赖数据库、登录、支付或特定云平台。
 
 ## 本地运行
 
@@ -23,4 +23,4 @@ npm run dev
 
 ## 部署原则
 
-代码可以托管在 GitHub，并部署到 Vercel、Cloudflare、Netlify、自有服务器或其他支持 Next.js 的平台。重要内容保存在仓库中，不依赖某个平台的后台数据。
+代码托管在 GitHub，可部署到 Vercel、Cloudflare Pages、Netlify、自有服务器或任意静态托管平台。重要内容保存在仓库中，不依赖某个平台的后台数据。
