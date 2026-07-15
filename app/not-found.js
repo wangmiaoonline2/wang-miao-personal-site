@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function NotFound(){return <section className="container-site grid min-h-[65vh] place-items-center py-20 text-center"><div><div className="text-8xl font-black">404</div><h1 className="mt-3 text-3xl font-black">这页还没写好</h1><p className="mt-3 text-neutral-600">可能是链接过期了，也可能内容还在路上。</p><Link className="brutal-button mt-7 bg-yellow-300" href="/">返回首页</Link></div></section>}

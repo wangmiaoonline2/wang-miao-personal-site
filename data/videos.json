@@ -1,0 +1,26 @@
+[
+  {
+    "title": "恭迎皇上",
+    "description": "我在抖音当皇帝",
+    "date": "01/30",
+    "color": "bg-yellow-200",
+    "cover": "/images/douyin-video-01.png",
+    "externalUrl": "https://v.douyin.com/fFXZ24oP99U/"
+  },
+  {
+    "title": "恭迎抖音新帝",
+    "description": "我在抖音当皇帝",
+    "date": "12/10",
+    "color": "bg-purple-200",
+    "cover": "/images/douyin-video-02.png",
+    "externalUrl": "https://v.douyin.com/A11cDPTS4Yk/"
+  },
+  {
+    "title": "皇上翻牌啦",
+    "description": "我在抖音当皇帝",
+    "date": "11/09",
+    "color": "bg-green-200",
+    "cover": "/images/douyin-video-03.png",
+    "externalUrl": "https://v.douyin.com/UhK6nkyKR10/"
+  }
+]
