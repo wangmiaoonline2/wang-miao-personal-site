@@ -17,6 +17,7 @@ function Header() {
       <Link to="/" className="brand"><span className="brand-mark">WM</span><span className="brand-copy"><b>王淼</b><small>GROWTH OPERATOR</small></span></Link>
       <nav className={open ? "nav-links is-open" : "nav-links"}>
         {links.map(([to, label]) => <NavLink key={to} to={to} end={to === "/"}>{label}</NavLink>)}
+        <NavLink className="mobile-contact" to="/contact">联系</NavLink>
       </nav>
       <div className="nav-actions">
         <Link to="/contact" className="contact-link"><span className="status-dot"/>联系我</Link>
@@ -31,7 +32,7 @@ function Footer() {
     <div className="wide footer-grid">
       <div><span className="brand-mark light">WM</span><h2>让增长成为<br/>可持续的能力。</h2></div>
       <div className="footer-links"><Link to="/about">关于我</Link><Link to="/articles">文章</Link><Link to="/videos">视频</Link><Link to="/contact">联系我</Link></div>
-      <div className="footer-meta"><p>线下实体 × 个人IP × AI提效</p><p>广东 / 中国</p><p>© 2026 WANG MIAO</p></div>
+      <div className="footer-meta"><p>线下实体 × 个人IP × AI提效</p><p>大连 / 中国</p><p>© 2026 WANG MIAO</p></div>
     </div>
   </footer>;
 }
@@ -61,17 +62,19 @@ function Home() {
         <div className="hero-glow glow-one"/><div className="hero-glow glow-two"/><div className="grain"/>
         <div className="hero-copy">
           <div className="hero-kicker"><span className="status-dot light"/>WANG MIAO · GROWTH OPERATOR</div>
-          <h1>把增长做成<br/><em>可复制的系统</em></h1>
-          <p>在广东漂泊三年，回到家乡。专注线下实体、个人IP与AI内容提效，用真实实践找到增长的确定性。</p>
+          <h1>把 AI 变成<br/><em>可复制的增长系统</em></h1>
+          <p>在广东漂泊三年，回到家乡大连。专注线下实体、个人IP与AI内容提效，用真实实践找到增长的确定性。</p>
           <div className="hero-buttons"><Link className="button primary" to="/about">了解我的方法 <Arrow/></Link><Link className="button ghost" to="/articles">浏览最新文章</Link></div>
           <div className="hero-proof"><div className="avatar-stack"><span>实</span><span>践</span><span>派</span></div><p><b>持续实践，持续复盘</b><small>让每一次内容投入都有迹可循</small></p></div>
         </div>
-        <div className="hero-visual">
+        <div className="hero-visual system-stage">
           <div className="portrait-orbit orbit-a"/><div className="portrait-orbit orbit-b"/>
+          <div className="stage-card stage-one glass"><span>POSITIONING</span><b>定位先于流量</b><small>找到内容增长的起点</small></div>
+          <div className="stage-card stage-two glass"><span>CONTENT SYSTEM</span><b>稳定内容输出</b><small>选题 · 脚本 · 发布</small></div>
           <div className="portrait-card glass"><img src="/images/wang-miao-cartoon.png" alt="王淼卡通头像"/><div className="portrait-tag"><span>王淼</span><small>AI 增长实践派</small></div></div>
-          <div className="float-card metric-one glass"><small>内容效率</small><b>3×</b><span>AI WORKFLOW</span></div>
-          <div className="float-card metric-two glass"><span className="spark">✦</span><p>定位先于流量<br/><b>策略决定效率</b></p></div>
-          <div className="float-card metric-three"><span>NOW</span><b>回到家乡</b><small>BUILDING LOCAL GROWTH</small></div>
+          <div className="stage-card stage-three"><span>AI WORKFLOW</span><b>内容效率系统</b><small>从选题到复盘</small></div>
+          <div className="stage-card stage-four glass"><span>LOCAL GROWTH</span><b>线下实体获客</b><small>流量连接真实业务</small></div>
+          <div className="float-card metric-three"><span>ABOUT ME</span><b>我是 王淼，</b><small>a growth operator<br/>在广东漂泊三年，回到家乡</small></div>
         </div>
         <div className="hero-scroll">SCROLL TO EXPLORE <span>↓</span></div>
       </div>
