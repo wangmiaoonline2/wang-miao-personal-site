@@ -1,0 +1,269 @@
+{
+  "nodes": [
+    {
+      "id": "root",
+      "type": "text",
+      "text": "# 王淼个人网站开发全流程\n\n**个人 IP 官网 + AI 实践博客**\n\n定位 → 内容 → 视觉 → 开发 → 测试 → GitHub → 腾讯云 → 域名 → 长期更新\n\n从这里沿箭头依次查看，每个文件节点都是一篇可独立使用的操作笔记。",
+      "x": 0,
+      "y": 0,
+      "width": 520,
+      "height": 300,
+      "color": "5"
+    },
+    {
+      "id": "readme",
+      "type": "file",
+      "file": "王淼个人网站开发流程/README.md",
+      "x": -820,
+      "y": -180,
+      "width": 420,
+      "height": 300,
+      "color": "6"
+    },
+    {
+      "id": "overview",
+      "type": "file",
+      "file": "王淼个人网站开发流程/00-全流程总览.md",
+      "x": -820,
+      "y": 220,
+      "width": 420,
+      "height": 330,
+      "color": "6"
+    },
+    {
+      "id": "phase1",
+      "type": "text",
+      "text": "# ① 定位与内容\n\n先明确网站是谁的、记录什么、不做什么，再整理页面与资料。\n\n**产出：** 网站定位、页面地图、文案边界、资料清单。",
+      "x": 760,
+      "y": -1320,
+      "width": 390,
+      "height": 230,
+      "color": "1"
+    },
+    {
+      "id": "n01",
+      "type": "file",
+      "file": "王淼个人网站开发流程/01-网站定位与需求.md",
+      "x": 1320,
+      "y": -1450,
+      "width": 460,
+      "height": 330,
+      "color": "1"
+    },
+    {
+      "id": "n02",
+      "type": "file",
+      "file": "王淼个人网站开发流程/02-内容架构与资料清单.md",
+      "x": 1320,
+      "y": -1050,
+      "width": 460,
+      "height": 350,
+      "color": "1"
+    },
+    {
+      "id": "phase2",
+      "type": "text",
+      "text": "# ② 视觉与素材\n\n把参考图转化为自己的视觉语言，准备头像、文章封面和视频封面。\n\n**产出：** 色彩、卡片、排版、响应式原则、图片提示词。",
+      "x": 760,
+      "y": -780,
+      "width": 390,
+      "height": 230,
+      "color": "3"
+    },
+    {
+      "id": "n03",
+      "type": "file",
+      "file": "王淼个人网站开发流程/03-视觉设计与素材.md",
+      "x": 1320,
+      "y": -780,
+      "width": 460,
+      "height": 380,
+      "color": "3"
+    },
+    {
+      "id": "phase3",
+      "type": "text",
+      "text": "# ③ 技术开发\n\n使用 React + Vite 建立可迁移的静态网站，内容与样式分离。\n\n**产出：** 路由、组件、JSON 数据、图片目录和构建流程。",
+      "x": 760,
+      "y": -250,
+      "width": 390,
+      "height": 230,
+      "color": "4"
+    },
+    {
+      "id": "n04",
+      "type": "file",
+      "file": "王淼个人网站开发流程/04-技术架构.md",
+      "x": 1320,
+      "y": -500,
+      "width": 460,
+      "height": 350,
+      "color": "4"
+    },
+    {
+      "id": "n05",
+      "type": "file",
+      "file": "王淼个人网站开发流程/05-组件开发与修改流程.md",
+      "x": 1850,
+      "y": -500,
+      "width": 460,
+      "height": 350,
+      "color": "4"
+    },
+    {
+      "id": "n06",
+      "type": "file",
+      "file": "王淼个人网站开发流程/06-JSON内容管理.md",
+      "x": 1320,
+      "y": -80,
+      "width": 460,
+      "height": 360,
+      "color": "4"
+    },
+    {
+      "id": "phase4",
+      "type": "text",
+      "text": "# ④ 测试与 GitHub\n\n先在本地证明页面、路由和构建正常，再提交到 GitHub。\n\n**产出：** 验收记录、清晰提交、可回滚版本。",
+      "x": 760,
+      "y": 300,
+      "width": 390,
+      "height": 230,
+      "color": "2"
+    },
+    {
+      "id": "n07",
+      "type": "file",
+      "file": "王淼个人网站开发流程/07-测试与验收.md",
+      "x": 1320,
+      "y": 350,
+      "width": 460,
+      "height": 350,
+      "color": "2"
+    },
+    {
+      "id": "n08",
+      "type": "file",
+      "file": "王淼个人网站开发流程/08-Git与GitHub.md",
+      "x": 1850,
+      "y": 350,
+      "width": 460,
+      "height": 350,
+      "color": "2"
+    },
+    {
+      "id": "phase5",
+      "type": "text",
+      "text": "# ⑤ 自动部署与域名\n\nGitHub main 触发腾讯云自动构建；验证临时域名后再绑定正式域名。\n\n**产出：** 在线网站、自动部署、备案与 HTTPS。",
+      "x": 760,
+      "y": 850,
+      "width": 390,
+      "height": 230,
+      "color": "5"
+    },
+    {
+      "id": "n09",
+      "type": "file",
+      "file": "王淼个人网站开发流程/09-腾讯云自动部署.md",
+      "x": 1320,
+      "y": 720,
+      "width": 460,
+      "height": 390,
+      "color": "5"
+    },
+    {
+      "id": "n10",
+      "type": "file",
+      "file": "王淼个人网站开发流程/10-域名备案与HTTPS.md",
+      "x": 1850,
+      "y": 720,
+      "width": 460,
+      "height": 390,
+      "color": "5"
+    },
+    {
+      "id": "n11",
+      "type": "file",
+      "file": "王淼个人网站开发流程/11-Nginx备用部署与SPA路由.md",
+      "x": 1320,
+      "y": 1180,
+      "width": 460,
+      "height": 390,
+      "color": "5"
+    },
+    {
+      "id": "phase6",
+      "type": "text",
+      "text": "# ⑥ 长期更新与排障\n\n网站上线不是结束。持续更新内容、检查部署、记录问题，并保留可复用提示词。\n\n**产出：** 更新 SOP、故障手册、AI 提示词库。",
+      "x": 760,
+      "y": 1420,
+      "width": 390,
+      "height": 230,
+      "color": "6"
+    },
+    {
+      "id": "n12",
+      "type": "file",
+      "file": "王淼个人网站开发流程/12-日常更新SOP.md",
+      "x": 1320,
+      "y": 1640,
+      "width": 460,
+      "height": 360,
+      "color": "6"
+    },
+    {
+      "id": "n13",
+      "type": "file",
+      "file": "王淼个人网站开发流程/13-常见故障排查.md",
+      "x": 1850,
+      "y": 1640,
+      "width": 460,
+      "height": 360,
+      "color": "6"
+    },
+    {
+      "id": "n14",
+      "type": "file",
+      "file": "王淼个人网站开发流程/14-AI提示词库.md",
+      "x": 1320,
+      "y": 2070,
+      "width": 990,
+      "height": 420,
+      "color": "3"
+    },
+    {
+      "id": "rule",
+      "type": "text",
+      "text": "## 三条底线\n\n1. 重要内容保存在 JSON / Markdown / GitHub\n2. 密钥、密码和私钥永远不进入仓库\n3. 每次上线前必须本地构建，线上后必须抽查",
+      "x": -820,
+      "y": 660,
+      "width": 420,
+      "height": 250,
+      "color": "1"
+    }
+  ],
+  "edges": [
+    {"id":"e01","fromNode":"readme","fromSide":"right","toNode":"root","toSide":"left","label":"使用说明"},
+    {"id":"e02","fromNode":"overview","fromSide":"right","toNode":"root","toSide":"left","label":"流程总览"},
+    {"id":"e03","fromNode":"root","fromSide":"right","toNode":"phase1","toSide":"left","label":"开始"},
+    {"id":"e04","fromNode":"root","fromSide":"right","toNode":"phase2","toSide":"left"},
+    {"id":"e05","fromNode":"root","fromSide":"right","toNode":"phase3","toSide":"left"},
+    {"id":"e06","fromNode":"root","fromSide":"right","toNode":"phase4","toSide":"left"},
+    {"id":"e07","fromNode":"root","fromSide":"right","toNode":"phase5","toSide":"left"},
+    {"id":"e08","fromNode":"root","fromSide":"right","toNode":"phase6","toSide":"left"},
+    {"id":"e09","fromNode":"phase1","fromSide":"right","toNode":"n01","toSide":"left"},
+    {"id":"e10","fromNode":"phase1","fromSide":"right","toNode":"n02","toSide":"left"},
+    {"id":"e11","fromNode":"phase2","fromSide":"right","toNode":"n03","toSide":"left"},
+    {"id":"e12","fromNode":"phase3","fromSide":"right","toNode":"n04","toSide":"left"},
+    {"id":"e13","fromNode":"n04","fromSide":"right","toNode":"n05","toSide":"left"},
+    {"id":"e14","fromNode":"phase3","fromSide":"right","toNode":"n06","toSide":"left"},
+    {"id":"e15","fromNode":"phase4","fromSide":"right","toNode":"n07","toSide":"left"},
+    {"id":"e16","fromNode":"n07","fromSide":"right","toNode":"n08","toSide":"left"},
+    {"id":"e17","fromNode":"phase5","fromSide":"right","toNode":"n09","toSide":"left"},
+    {"id":"e18","fromNode":"n09","fromSide":"right","toNode":"n10","toSide":"left"},
+    {"id":"e19","fromNode":"phase5","fromSide":"right","toNode":"n11","toSide":"left","label":"服务器备用"},
+    {"id":"e20","fromNode":"phase6","fromSide":"right","toNode":"n12","toSide":"left"},
+    {"id":"e21","fromNode":"n12","fromSide":"right","toNode":"n13","toSide":"left"},
+    {"id":"e22","fromNode":"phase6","fromSide":"right","toNode":"n14","toSide":"left","label":"提示词"},
+    {"id":"e23","fromNode":"root","fromSide":"left","toNode":"rule","toSide":"right","label":"始终遵守"}
+  ]
+}
