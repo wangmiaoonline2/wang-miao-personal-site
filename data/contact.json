@@ -1,16 +1,16 @@
 {
-  "intro": "如果你正在做线下实体、教培机构、个人IP或AI内容提效，也欢迎和我交流。",
+  "intro": "如果你也在关注 AI 工具应用、内容创作、个人 IP 建设，或者正在探索线下实体的数字化表达，欢迎和我交流。",
   "items": [
-    { "label": "微信号", "value": "AJIE521666888", "color": "bg-yellow-200" },
-    { "label": "公众号", "value": "王淼线上赋能", "color": "bg-purple-200" },
-    { "label": "邮箱", "value": "1406809189@qq.com", "color": "bg-green-200" },
-    { "label": "电话", "value": "暂不公开", "color": "bg-white" },
-    { "label": "抖音", "value": "暂不提供", "color": "bg-white" }
+    { "label": "微信", "value": "AJIE521666888" },
+    { "label": "公众号", "value": "王淼线上赋能" },
+    { "label": "邮箱", "value": "1406809189@qq.com" },
+    { "label": "抖音", "value": "待补充" },
+    { "label": "其他", "value": "待补充" }
   ],
   "wechatPrompts": [
-    "你所在城市",
-    "你的行业或机构类型",
-    "你现在最想解决的问题",
-    "你目前是否已经在做短视频或AI内容"
+    "你所在的城市",
+    "你关注的方向",
+    "你目前正在做的事情",
+    "你希望交流的问题"
   ]
 }

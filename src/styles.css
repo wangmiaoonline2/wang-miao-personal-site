@@ -90,3 +90,48 @@
   .stage-four{right:0;width:108px}
   .system-stage .metric-three{left:50%;right:auto;bottom:2px;width:200px;transform:translateX(-16%) rotate(-3deg)}
 }
+
+/* Personal story and practice journal */
+.about-prose>p{font-size:14px;line-height:1.95;margin:0 0 20px;color:var(--muted)}
+.about-prose .lead-paragraph{font-size:18px;line-height:1.8;color:var(--ink);font-weight:600;margin-top:34px}
+.about-directions{background:#efe8dc}
+.focus-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.focus-card{min-height:330px;padding:34px;border-radius:28px;background:rgba(255,253,248,.78);border:1px solid rgba(76,50,28,.1);display:flex;flex-direction:column;transition:.3s}
+.focus-card:nth-child(2){background:#ffd9a6}
+.focus-card:nth-child(3){background:#241912;color:white}
+.focus-card:nth-child(4){background:#f6a847}
+.focus-card:hover{transform:translateY(-7px);box-shadow:0 28px 70px rgba(79,47,20,.13)}
+.focus-card>div{display:flex;justify-content:space-between;align-items:center}
+.focus-card>div span{font-size:9px;letter-spacing:.15em;opacity:.55}
+.focus-card>div i{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:rgba(255,255,255,.4);font-style:normal}
+.focus-card h3{font-size:27px;letter-spacing:-.04em;margin:auto 0 18px}
+.focus-card p{font-size:12px;line-height:1.85;margin:0;opacity:.7}
+.why-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:10%;align-items:start}
+.why-grid h2{font-size:clamp(48px,5vw,82px);line-height:1.05;letter-spacing:-.06em;margin:30px 0 0}
+.why-copy{padding-top:10px;border-top:1px solid var(--line)}
+.why-copy p{font-size:16px;line-height:2;color:var(--muted);margin:24px 0}
+.why-copy p:first-child{font-size:23px;color:var(--ink);font-weight:600}
+.practice-head{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:end;margin-bottom:70px}
+.practice-head h2{font-size:clamp(48px,5vw,82px);line-height:1.05;letter-spacing:-.06em;margin:30px 0 20px}
+.practice-head p{color:rgba(255,255,255,.62);line-height:1.8}
+.practice-head blockquote{position:relative;margin:0;padding:32px 36px;border-left:3px solid var(--orange);background:rgba(255,255,255,.06);border-radius:0 24px 24px 0;font-size:25px;line-height:1.65}
+.practice-head blockquote>span{position:absolute;right:24px;top:-18px;color:var(--orange);font-size:90px;line-height:1;opacity:.45}
+.practice-head blockquote b{color:#ffb34b}
+.pending-value{color:#a69d95;font-weight:500;font-size:16px!important}
+
+@media(max-width:1100px){
+  .focus-grid{grid-template-columns:1fr 1fr}
+  .why-grid{grid-template-columns:1fr;gap:50px}
+}
+
+@media(max-width:760px){
+  .about-prose .lead-paragraph{font-size:16px}
+  .focus-grid{grid-template-columns:1fr}
+  .focus-card{min-height:260px;padding:28px}
+  .why-grid h2{font-size:46px}
+  .why-copy p{font-size:14px}
+  .why-copy p:first-child{font-size:19px}
+  .practice-head{grid-template-columns:1fr;gap:36px;margin-bottom:50px}
+  .practice-head h2{font-size:46px}
+  .practice-head blockquote{padding:28px 22px;font-size:20px}
+}
