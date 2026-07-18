@@ -38,3 +38,21 @@ bash deployment/deploy.sh
 sudo nginx -t
 sudo systemctl reload nginx
 ```
+
+## GitHub Actions 自动部署
+
+工作流：`.github/workflows/deploy.yml`
+
+安全设计：
+
+- GitHub 只保存独立的 `DEPLOY_SSH_KEY` Secret。
+- 对应服务器公钥被限制为只能执行 `deployment/deploy.sh`。
+- SSH 主机公钥固定在 `deployment/known_hosts`，不在运行时盲目信任。
+- `AUTO_DEPLOY_ENABLED` 未设置为 `true` 时，普通 push 不会部署。
+- 可先通过 `workflow_dispatch` 手动测试，然后再开启自动部署。
+
+启用步骤：
+
+1. 在 GitHub 仓库的 Actions secrets 中添加 `DEPLOY_SSH_KEY`。
+2. 在 Actions 页面手动运行一次 `Deploy to Tencent Cloud`。
+3. 测试成功后，在 Actions variables 中添加 `AUTO_DEPLOY_ENABLED=true`。
