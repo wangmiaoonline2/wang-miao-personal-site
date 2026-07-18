@@ -10,6 +10,13 @@
 .env*
 work/
 outputs/
+deployment/certs/
+
+# certificates and private keys must never be committed
+*.key
+*.pem
+*.pfx
+*.p12
 
 # system files
 .DS_Store
