@@ -1,1 +1,38 @@
-[]
+[
+  {
+    "slug": "ai-personal-site",
+    "kicker": "VIBE CODING",
+    "title": "AI 个人网站",
+    "summary": "把个人介绍、文章、视频和实践项目整理到同一个长期主页。先用 ChatGPT 完成内容规划，再由 Codex 迭代 React + Vite 页面。",
+    "status": "开发完成 · 备案中",
+    "outcome": "从散落在不同平台的内容，变成一张可以长期维护的数字名片。",
+    "stack": ["ChatGPT", "Codex", "React", "Vite"]
+  },
+  {
+    "slug": "ai-digital-human",
+    "kicker": "AI VIDEO",
+    "title": "AI 数字人口播流程",
+    "summary": "从人物形象、音色、嘴型到动作设计，完整跑通数字人口播视频的制作链路，并把过程整理成可复用步骤。",
+    "status": "流程已跑通",
+    "outcome": "把重复拍摄和机械操作交给 AI，把时间留给选题和表达。",
+    "stack": ["AIGC", "数字人", "声音克隆", "视频后期"]
+  },
+  {
+    "slug": "ai-video-editing",
+    "kicker": "AI EDITING",
+    "title": "AI 视频后期工作流",
+    "summary": "把口播、字幕、素材和视觉规则组织成可迭代的剪辑工程，通过自然语言持续修正构图、节奏和画面包装。",
+    "status": "工作流实验",
+    "outcome": "让 AI 先完成结构化初剪，再把人工精力集中在判断和细节上。",
+    "stack": ["Codex", "ChatCut", "HyperFrames", "字幕"]
+  },
+  {
+    "slug": "content-calibration",
+    "kicker": "CONTENT SYSTEM",
+    "title": "内容预测与复盘系统",
+    "summary": "围绕选题、盲评分、发布和 T+3 复盘建立内容校准闭环，让每条作品都沉淀为下一次判断的依据。",
+    "status": "正在校准",
+    "outcome": "把模糊的内容感觉，逐步变成可以记录、验证和修正的方法。",
+    "stack": ["Codex", "Rubric", "Blind Score", "T+3 Retro"]
+  }
+]
