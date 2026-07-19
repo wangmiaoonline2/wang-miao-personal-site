@@ -7,6 +7,7 @@ import contact from "../data/contact.json";
 import cases from "../data/cases.json";
 
 const Arrow = ({ diagonal = false }) => <span aria-hidden="true">{diagonal ? "↗" : "→"}</span>;
+const assetUrl = (path) => `${import.meta.env.BASE_URL}${path.replace(/^\//, "")}`;
 
 function Header() {
   const [open, setOpen] = useState(false);
@@ -92,7 +93,7 @@ function Home() {
           <div className="portrait-orbit orbit-a"/><div className="portrait-orbit orbit-b"/>
           <div className="stage-card stage-one glass"><span>PERSONAL SITE</span><b>个人数字名片</b><small>简历 · 作品 · 内容</small></div>
           <div className="stage-card stage-two glass"><span>DIGITAL HUMAN</span><b>数字人口播流程</b><small>形象 · 音色 · 动作</small></div>
-          <div className="portrait-card glass"><img src="/images/wang-miao-cartoon.png" alt="王淼卡通头像"/><div className="portrait-tag"><span>王淼</span><small>AI 实践记录者</small></div></div>
+          <div className="portrait-card glass"><img src={assetUrl("/images/wang-miao-cartoon.png")} alt="王淼卡通头像"/><div className="portrait-tag"><span>王淼</span><small>AI 实践记录者</small></div></div>
           <div className="stage-card stage-three"><span>AI EDITING</span><b>AI 视频后期</b><small>素材 · 字幕 · 包装</small></div>
           <div className="stage-card stage-four glass"><span>CONTENT SYSTEM</span><b>内容校准工作流</b><small>预测 · 发布 · 复盘</small></div>
           <div className="float-card metric-three"><span>ABOUT ME</span><b>我是王淼，</b><small>an AI project builder<br/>把想法做成真实项目</small></div>
@@ -107,11 +108,11 @@ function Home() {
 
     <section className="capabilities section-pad"><div className="wide"><SectionHead eyebrow="CURRENT FOCUS" title="我正在记录的三件事" text="从日常使用、内容表达和线下观察中，慢慢积累自己的实践笔记。"/><div className="bento-grid">{pillars.map(item => <article key={item.no} className={`pillar-card ${item.tone}`}><div className="pillar-top"><span>{item.no}</span><b>{item.icon}</b></div><div><h3>{item.title}</h3><p>{item.text}</p></div></article>)}</div></div></section>
 
-    <section className="articles-section section-pad"><div className="wide"><SectionHead eyebrow="SELECTED WRITING" title="最近在写" text="关于短视频增长与内容系统的阶段性思考。" link="/articles" linkText="全部文章"/><div className="article-grid">{articles.map((article, i) => <a key={article.slug} className="article-card glass" href={article.externalUrl} target="_blank" rel="noreferrer" aria-label={`${article.title}（在新窗口打开微信公众号文章）`}><div className="article-cover"><img src={article.cover} alt={`${article.title}文章封面`} loading="lazy"/><span>0{i+1}</span></div><div className="article-body"><div className="meta"><span>{article.category}</span><time>{article.date}</time></div><h3>{article.title}</h3><p>{article.excerpt}</p><b>前往微信阅读 <Arrow diagonal/></b></div></a>)}</div></div></section>
+    <section className="articles-section section-pad"><div className="wide"><SectionHead eyebrow="SELECTED WRITING" title="最近在写" text="关于短视频增长与内容系统的阶段性思考。" link="/articles" linkText="全部文章"/><div className="article-grid">{articles.map((article, i) => <a key={article.slug} className="article-card glass" href={article.externalUrl} target="_blank" rel="noreferrer" aria-label={`${article.title}（在新窗口打开微信公众号文章）`}><div className="article-cover"><img src={assetUrl(article.cover)} alt={`${article.title}文章封面`} loading="lazy"/><span>0{i+1}</span></div><div className="article-body"><div className="meta"><span>{article.category}</span><time>{article.date}</time></div><h3>{article.title}</h3><p>{article.excerpt}</p><b>前往微信阅读 <Arrow diagonal/></b></div></a>)}</div></div></section>
 
     <section className="case-teaser section-pad"><div className="wide"><SectionHead eyebrow="REAL PROJECTS" title="这些不是概念，是我已经做过的项目" text="每个项目都从一个真实需求开始，并留下可以回看、继续迭代的过程。" link="/cases" linkText="全部项目"/><div className="case-feature"><div className="case-feature-copy"><span>{cases[0].kicker}</span><h2>{cases[0].title}</h2><p>{cases[0].summary}</p><div className="case-tags">{cases[0].stack.map(item=><small key={item}>{item}</small>)}</div><Link className="button light-button" to="/cases">查看项目记录 <Arrow/></Link></div><div className="case-project-list">{cases.slice(0,3).map((item,i)=><article key={item.slug}><span>0{i+1}</span><div><b>{item.title}</b><small>{item.status}</small></div><i>↗</i></article>)}</div></div></div></section>
 
-    <section className="video-archive section-pad"><div className="wide video-archive-inner"><div><span className="eyebrow">EARLY VIDEO ARCHIVE</span><h2>早期内容实验</h2><p>保留三条早期娱乐内容，作为表达方式的阶段记录。当前重点已经转向 AI 项目与实践过程。</p></div><div className="video-archive-thumbs">{videos.map(video=><img key={video.title} src={video.cover} alt="" loading="lazy"/>)}</div><Link className="text-link" to="/videos">查看内容档案 <Arrow/></Link></div></section>
+    <section className="video-archive section-pad"><div className="wide video-archive-inner"><div><span className="eyebrow">EARLY VIDEO ARCHIVE</span><h2>早期内容实验</h2><p>保留三条早期娱乐内容，作为表达方式的阶段记录。当前重点已经转向 AI 项目与实践过程。</p></div><div className="video-archive-thumbs">{videos.map(video=><img key={video.title} src={assetUrl(video.cover)} alt="" loading="lazy"/>)}</div><Link className="text-link" to="/videos">查看内容档案 <Arrow/></Link></div></section>
 
     <section className="final-cta section-pad"><div className="wide"><div className="cta-glass project-update glass"><div><span className="eyebrow">PROJECT STATUS</span><h2>网站会和项目一起，<br/>持续更新。</h2></div><div><p>当前版本已经完成开发，正在等待 ICP 备案审核。后续会继续补充真实项目过程、文章和新的 AI 视频作品。</p><div className="update-links"><Link className="button primary" to="/cases">查看实践项目 <Arrow/></Link><Link className="text-link" to="/about">了解我的经历 <Arrow/></Link></div></div></div></div></section>
   </>;
@@ -133,7 +134,7 @@ function About() {
     <section className="section-pad">
       <div className="wide about-grid">
         <div className="about-photo">
-          <img src="/images/wang-miao-cartoon.png" alt="王淼"/>
+          <img src={assetUrl("/images/wang-miao-cartoon.png")} alt="王淼"/>
           <div><b>{about.name}</b><span>{about.nameEn}</span></div>
         </div>
         <div className="about-content about-prose">
@@ -177,13 +178,13 @@ function About() {
   </>;
 }
 
-function Articles() { return <><PageHero index="02" label="WRITING" title="把实践写下来，让思考有迹可循。" intro="关于短视频、内容表达、个人 IP 与 AI 工具应用的长期记录。"/><section className="section-pad"><div className="wide editorial-list">{articles.map((article,i)=><a href={article.externalUrl} target="_blank" rel="noreferrer" className="editorial-item" key={article.slug} aria-label={`${article.title}（在新窗口打开微信公众号文章）`}><div className="editorial-no">0{i+1}</div><div className="editorial-image"><img src={article.cover} alt={`${article.title}文章封面`} loading="lazy"/></div><div className="editorial-copy"><div className="meta"><span>{article.category}</span><time>{article.date}</time></div><h2>{article.title}</h2><p>{article.excerpt}</p></div><span className="editorial-arrow" aria-hidden="true">↗</span></a>)}</div></section></> }
+function Articles() { return <><PageHero index="02" label="WRITING" title="把实践写下来，让思考有迹可循。" intro="关于短视频、内容表达、个人 IP 与 AI 工具应用的长期记录。"/><section className="section-pad"><div className="wide editorial-list">{articles.map((article,i)=><a href={article.externalUrl} target="_blank" rel="noreferrer" className="editorial-item" key={article.slug} aria-label={`${article.title}（在新窗口打开微信公众号文章）`}><div className="editorial-no">0{i+1}</div><div className="editorial-image"><img src={assetUrl(article.cover)} alt={`${article.title}文章封面`} loading="lazy"/></div><div className="editorial-copy"><div className="meta"><span>{article.category}</span><time>{article.date}</time></div><h2>{article.title}</h2><p>{article.excerpt}</p></div><span className="editorial-arrow" aria-hidden="true">↗</span></a>)}</div></section></> }
 
-function ArticleDetail() { const { slug } = useParams(); const article = articles.find(a=>a.slug===slug); if (!article) return <NotFound/>; return <><PageHero index="A" label={article.category} title={article.title} intro={article.excerpt}/><section className="section-pad"><div className="narrow center"><img className="detail-cover" src={article.cover} alt=""/><a className="button primary" href={article.externalUrl} target="_blank" rel="noreferrer">前往微信公众号阅读 <Arrow diagonal/></a></div></section></> }
+function ArticleDetail() { const { slug } = useParams(); const article = articles.find(a=>a.slug===slug); if (!article) return <NotFound/>; return <><PageHero index="A" label={article.category} title={article.title} intro={article.excerpt}/><section className="section-pad"><div className="narrow center"><img className="detail-cover" src={assetUrl(article.cover)} alt={`${article.title}文章封面`}/><a className="button primary" href={article.externalUrl} target="_blank" rel="noreferrer">前往微信公众号阅读 <Arrow diagonal/></a></div></section></> }
 
 function Cases() { return <><PageHero index="03" label="PRACTICE" title="把 AI 做成能够被看见、被使用的项目。" intro="这里记录真实项目的需求、实现过程、当前状态和下一步，而不只展示最后一张效果图。"/><section className="section-pad"><div className="wide case-grid">{cases.map((item,i)=><article className="case-card" key={item.slug}><div className="case-card-top"><span>0{i+1} / {item.kicker}</span><small><i/>{item.status}</small></div><h2>{item.title}</h2><p>{item.summary}</p><blockquote>{item.outcome}</blockquote><div className="case-tags">{item.stack.map(tag=><small key={tag}>{tag}</small>)}</div></article>)}</div></section></> }
 
-function Videos() { return <><PageHero index="04" label="EARLY VIDEO ARCHIVE" title="早期内容实验" intro="这里保留过去的娱乐内容作为阶段记录。当前创作重点已经转向 AI 项目与实践过程。"/><section className="section-pad"><div className="wide video-page-grid">{videos.map((video,i)=><a href={video.externalUrl} target="_blank" rel="noreferrer" className="video-page-card" key={video.title} aria-label={`${video.title}（在新窗口打开抖音）`}><div><img src={video.cover} alt={`${video.title}视频封面`} loading="lazy"/><span className="play" aria-hidden="true">▶</span><small>EP. 0{i+1}</small></div><section><span>早期作品 · {video.date}</span><h2>{video.title}</h2><p>#{video.description}</p><b>抖音观看 <Arrow diagonal/></b></section></a>)}</div></section></> }
+function Videos() { return <><PageHero index="04" label="EARLY VIDEO ARCHIVE" title="早期内容实验" intro="这里保留过去的娱乐内容作为阶段记录。当前创作重点已经转向 AI 项目与实践过程。"/><section className="section-pad"><div className="wide video-page-grid">{videos.map((video,i)=><a href={video.externalUrl} target="_blank" rel="noreferrer" className="video-page-card" key={video.title} aria-label={`${video.title}（在新窗口打开抖音）`}><div><img src={assetUrl(video.cover)} alt={`${video.title}视频封面`} loading="lazy"/><span className="play" aria-hidden="true">▶</span><small>EP. 0{i+1}</small></div><section><span>早期作品 · {video.date}</span><h2>{video.title}</h2><p>#{video.description}</p><b>抖音观看 <Arrow diagonal/></b></section></a>)}</div></section></> }
 
 function Services() { const items=["AI 工具实践笔记","短视频内容观察","个人 IP 表达研究","线下实体数字化记录"]; return <><PageHero index="05" label="PROJECTS" title="把正在探索的方向，整理成长期计划。" intro="这里用于记录仍在进行中的主题研究、内容项目与个人作品。"/><section className="section-pad"><div className="wide service-grid"><div className="service-intro"><span className="eyebrow">IN PROGRESS</span><h2>探索计划<br/>持续更新中。</h2><p>新的观察、工具使用过程和阶段思考，会逐步整理成文章、案例、视频或可回看的实践笔记。</p><Link to="/articles" className="button primary">浏览实践文章 <Arrow/></Link></div><div className="service-list">{items.map((x,i)=><div key={x}><span>0{i+1}</span><h3>{x}</h3><small>ONGOING</small></div>)}</div></div></section></> }
 
