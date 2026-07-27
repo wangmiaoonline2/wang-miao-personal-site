@@ -39,4 +39,5 @@ jobs:
           ssh -i ~/.ssh/id_ed25519 \
             -o BatchMode=yes \
             -o IdentitiesOnly=yes \
-            ubuntu@81.70.187.75
+            ubuntu@81.70.187.75 \
+            'bash /home/ubuntu/wang-miao-personal-site/deployment/deploy.sh'
