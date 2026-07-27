@@ -32,7 +32,7 @@ function Footer() {
     <div className="wide footer-grid">
       <div><span className="brand-mark light">WM</span><h2>把实践写下来，<br/>成为长期积累。</h2></div>
       <div className="footer-links"><Link to="/about">关于我</Link><Link to="/articles">文章</Link><Link to="/videos">视频</Link><Link to="/contact">联系我</Link></div>
-      <div className="footer-meta"><p>AI 实践 × 内容创作 × 个人 IP</p><p>大连 / 中国</p><p>© 2026 WANG MIAO</p></div>
+      <div className="footer-meta"><p>AI 实践 × 内容创作 × 个人 IP</p><p>大连 / 中国</p><p><a className="icp-link" href="https://beian.miit.gov.cn/" target="_blank" rel="noreferrer">辽ICP备2026016260号</a></p><p>© 2026 WANG MIAO</p></div>
     </div>
   </footer>;
 }
