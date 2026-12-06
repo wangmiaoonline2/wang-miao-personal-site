@@ -4,6 +4,7 @@ import articles from "../data/articles.json";
 import videos from "../data/videos.json";
 import about from "../data/about.json";
 import contact from "../data/contact.json";
+import ResumePage from "./ResumePage";
 
 const Arrow = ({ diagonal = false }) => <span aria-hidden="true">{diagonal ? "↗" : "→"}</span>;
 
@@ -11,7 +12,7 @@ function Header() {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
   useEffect(() => setOpen(false), [pathname]);
-  const links = [["/", "首页"], ["/about", "关于"], ["/articles", "文章"], ["/cases", "记录"], ["/services", "计划"], ["/videos", "视频"]];
+  const links = [["/", "首页"], ["/about", "关于"], ["/articles", "文章"], ["/cases", "记录"], ["/services", "计划"], ["/videos", "视频"], ["/resume", "个人简历"]];
   return <header className="site-header">
     <div className="nav-shell glass">
       <Link to="/" className="brand"><span className="brand-mark">WM</span><span className="brand-copy"><b>王淼</b><small>AI PRACTICE BLOG</small></span></Link>
@@ -64,7 +65,7 @@ function Home() {
           <div className="hero-kicker"><span className="status-dot light"/>WANG MIAO · AI PRACTICE BLOG</div>
           <h1>把 AI 变成<br/><em>可复制的增长系统</em></h1>
           <p>在广东漂泊三年，回到家乡大连。持续记录 AI 工具应用、内容创作、个人 IP 和线下实体数字化过程中的真实观察与实践。</p>
-          <div className="hero-buttons"><Link className="button primary" to="/about">了解我的故事 <Arrow/></Link><Link className="button ghost" to="/articles">浏览最新文章</Link></div>
+          <div className="hero-buttons"><Link className="button primary" to="/about">了解我的故事 <Arrow/></Link><Link className="button ghost" to="/articles">浏览最新文章</Link><Link className="button resume-button" to="/resume">打开个人简历 ↗</Link></div>
           <div className="hero-proof"><div className="avatar-stack"><span>记</span><span>录</span><span>者</span></div><p><b>持续实践，持续复盘</b><small>让每一次观察与思考都有迹可循</small></p></div>
         </div>
         <div className="hero-visual system-stage">
@@ -181,4 +182,4 @@ function Contact() {
 
 function NotFound() { return <section className="not-found"><span>404</span><h1>这页还在路上</h1><Link className="button primary" to="/">返回首页</Link></section> }
 
-export default function App() { return <Shell><Routes><Route path="/" element={<Home/>}/><Route path="/about" element={<About/>}/><Route path="/articles" element={<Articles/>}/><Route path="/articles/:slug" element={<ArticleDetail/>}/><Route path="/cases" element={<Cases/>}/><Route path="/services" element={<Services/>}/><Route path="/videos" element={<Videos/>}/><Route path="/contact" element={<Contact/>}/><Route path="*" element={<NotFound/>}/></Routes></Shell> }
+export default function App() { const { pathname } = useLocation(); if (pathname === "/resume") return <ResumePage/>; return <Shell><Routes><Route path="/" element={<Home/>}/><Route path="/about" element={<About/>}/><Route path="/articles" element={<Articles/>}/><Route path="/articles/:slug" element={<ArticleDetail/>}/><Route path="/cases" element={<Cases/>}/><Route path="/services" element={<Services/>}/><Route path="/videos" element={<Videos/>}/><Route path="/contact" element={<Contact/>}/><Route path="*" element={<NotFound/>}/></Routes></Shell> }
