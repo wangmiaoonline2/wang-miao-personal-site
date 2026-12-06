@@ -12,10 +12,10 @@ function Header() {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
   useEffect(() => setOpen(false), [pathname]);
-  const links = [["/", "首页"], ["/about", "关于"], ["/articles", "文章"], ["/cases", "记录"], ["/services", "计划"], ["/videos", "视频"], ["/resume", "个人简历"]];
+  const links = [["/site", "首页"], ["/about", "关于"], ["/articles", "文章"], ["/cases", "记录"], ["/services", "计划"], ["/videos", "视频"], ["/resume", "个人简历"]];
   return <header className="site-header">
     <div className="nav-shell glass">
-      <Link to="/" className="brand"><span className="brand-mark">WM</span><span className="brand-copy"><b>王淼</b><small>AI PRACTICE BLOG</small></span></Link>
+      <Link to="/site" className="brand"><span className="brand-mark">WM</span><span className="brand-copy"><b>王淼</b><small>AI PRACTICE BLOG</small></span></Link>
       <nav className={open ? "nav-links is-open" : "nav-links"}>
         {links.map(([to, label]) => <NavLink key={to} to={to} end={to === "/"}>{label}</NavLink>)}
         <NavLink className="mobile-contact" to="/contact">联系</NavLink>
@@ -180,6 +180,23 @@ function Contact() {
   </>;
 }
 
-function NotFound() { return <section className="not-found"><span>404</span><h1>这页还在路上</h1><Link className="button primary" to="/">返回首页</Link></section> }
+function EntryGate() {
+  const choices = [
+    { no: "01", title: "个人网站", en: "PERSONAL WEBSITE", text: "进入王淼的 AI 实践博客，查看文章、案例、视频与联系方式。", to: "/site", tone: "entry-card-orange", action: "进入网站" },
+    { no: "02", title: "个人简历", en: "PERSONAL RESUME", text: "查看徐世杰的线上运营、新媒体运营与短视频运营履历。", to: "/resume", tone: "entry-card-blue", action: "查看简历" },
+    { no: "03", title: "抖音工作台", en: "DOUYIN WORKBENCH", text: "内容运营、账号数据与短视频工作流入口，正在搭建中。", to: "/douyin-workbench", tone: "entry-card-yellow", action: "即将开放" },
+  ];
+  return <main className="entry-gate">
+    <div className="entry-noise"/>
+    <header className="entry-header"><span className="entry-logo">WM</span><span><b>王淼 · 徐世杰</b><small>PERSONAL DIGITAL SPACE</small></span><span className="entry-status"><i/>ONLINE</span></header>
+    <section className="entry-intro"><span className="eyebrow">CHOOSE YOUR SPACE</span><h1>从这里开始，<br/><em>选择一个入口。</em></h1><p>个人网站、个人简历与抖音工作台，正在慢慢长成一个完整的创作者工作空间。</p></section>
+    <section className="entry-card-stage">{choices.map((choice) => <Link className={`entry-card ${choice.tone}`} to={choice.to} key={choice.no}><div className="entry-card-top"><b>{choice.no}</b><span>↗</span></div><div className="entry-card-art"><div className="entry-orbit"/><div className="entry-orb">{choice.no === "01" ? "WM" : choice.no === "02" ? "SJ" : "▶"}</div></div><div className="entry-card-copy"><small>{choice.en}</small><h2>{choice.title}</h2><p>{choice.text}</p><strong>{choice.action} <span>↗</span></strong></div></Link>)}</section>
+    <footer className="entry-footer"><span>SELECT AN ENTRY POINT</span><span>© 2026 WANG MIAO / XU SHIJIE</span></footer>
+  </main>;
+}
 
-export default function App() { const { pathname } = useLocation(); if (pathname === "/resume") return <ResumePage/>; return <Shell><Routes><Route path="/" element={<Home/>}/><Route path="/about" element={<About/>}/><Route path="/articles" element={<Articles/>}/><Route path="/articles/:slug" element={<ArticleDetail/>}/><Route path="/cases" element={<Cases/>}/><Route path="/services" element={<Services/>}/><Route path="/videos" element={<Videos/>}/><Route path="/contact" element={<Contact/>}/><Route path="*" element={<NotFound/>}/></Routes></Shell> }
+function DouyinWorkbench() { return <section className="workbench-placeholder"><div className="workbench-mark">03</div><span className="eyebrow">DOUYIN WORKBENCH</span><h1>抖音工作台<br/><em>正在搭建。</em></h1><p>这里将放入账号管理、内容选题、脚本、发布和数据复盘工具。入口已经预留，后续设计完成后直接更新。</p><Link className="button primary" to="/">返回入口页 <Arrow/></Link></section> }
+
+function NotFound() { return <section className="not-found"><span>404</span><h1>这页还在路上</h1><Link className="button primary" to="/">返回入口页</Link></section> }
+
+export default function App() { const { pathname } = useLocation(); if (pathname === "/resume") return <ResumePage/>; if (pathname === "/douyin-workbench") return <DouyinWorkbench/>; return <Routes><Route path="/" element={<EntryGate/>}/><Route path="/site" element={<Shell><Home/></Shell>}/><Route path="/about" element={<Shell><About/></Shell>}/><Route path="/articles" element={<Shell><Articles/></Shell>}/><Route path="/articles/:slug" element={<Shell><ArticleDetail/></Shell>}/><Route path="/cases" element={<Shell><Cases/></Shell>}/><Route path="/services" element={<Shell><Services/></Shell>}/><Route path="/videos" element={<Shell><Videos/></Shell>}/><Route path="/contact" element={<Shell><Contact/></Shell>}/><Route path="*" element={<NotFound/>}/></Routes> }

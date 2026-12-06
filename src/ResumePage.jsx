@@ -72,7 +72,7 @@ export default function ResumePage() {
     <div className="resume-page">
       <header className="resume-topbar">
         <Link to="/" className="resume-brand">徐世杰 <small>PERSONAL ARCHIVE</small></Link>
-        <div className="resume-top-actions"><span>线上运营 · 新媒体运营 · 短视频运营</span><Link to="/" className="resume-site-link">个人网站 ↗</Link></div>
+        <div className="resume-top-actions"><span>线上运营 · 新媒体运营 · 短视频运营</span><Link to="/site" className="resume-site-link">个人网站 ↗</Link></div>
       </header>
       <section className="resume-hero">
         <div className="resume-watermark">ARCHIVE</div>
