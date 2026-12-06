@@ -41,8 +41,11 @@ jobs:
           test -f dist/index.html
           tar -czf site-dist.tar.gz -C dist .
           scp -i ~/.ssh/id_ed25519 \
+            -O \
             -o BatchMode=yes \
             -o IdentitiesOnly=yes \
+            -o ServerAliveInterval=15 \
+            -o ServerAliveCountMax=6 \
             site-dist.tar.gz \
             ubuntu@81.70.187.75:/home/ubuntu/site-dist.tar.gz
           ssh -i ~/.ssh/id_ed25519 \
