@@ -36,8 +36,34 @@ jobs:
 
       - name: Deploy production website
         run: |
+          npm ci
+          npm run build
+          test -f dist/index.html
+          tar -czf site-dist.tar.gz -C dist .
+          scp -i ~/.ssh/id_ed25519 \
+            -o BatchMode=yes \
+            -o IdentitiesOnly=yes \
+            site-dist.tar.gz \
+            ubuntu@81.70.187.75:/home/ubuntu/site-dist.tar.gz
           ssh -i ~/.ssh/id_ed25519 \
             -o BatchMode=yes \
             -o IdentitiesOnly=yes \
             ubuntu@81.70.187.75 \
-            'bash /home/ubuntu/wang-miao-personal-site/deployment/deploy.sh'
+            'bash -s' <<'REMOTE_SCRIPT'
+          set -euo pipefail
+          webroot=/var/www/html
+          timestamp=$(date +%Y%m%d-%H%M%S)
+          sudo tar -czf "/home/ubuntu/www-html-$timestamp.tar.gz" -C "$webroot" .
+          sudo find "$webroot" -mindepth 1 -maxdepth 1 -exec rm -rf -- {} +
+          sudo tar -xzf /home/ubuntu/site-dist.tar.gz -C "$webroot"
+          sudo chown -R root:root "$webroot"
+          sudo find "$webroot" -type d -exec chmod 755 {} +
+          sudo find "$webroot" -type f -exec chmod 644 {} +
+          sudo nginx -t
+          sudo systemctl reload nginx
+          curl -fsS -o /dev/null -H 'Host: wangmiaoonline.top' https://127.0.0.1/ -k
+          test -f "$webroot/index.html"
+          test -f "$webroot/assets/"* 2>/dev/null || true
+          rm -f /home/ubuntu/site-dist.tar.gz
+          echo "Deployment completed. Backup: /home/ubuntu/www-html-$timestamp.tar.gz"
+          REMOTE_SCRIPT
