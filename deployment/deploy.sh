@@ -8,14 +8,13 @@ timestamp=$(date +%Y%m%d-%H%M%S)
 
 cd "$repo"
 git fetch origin "$branch"
-git checkout "$branch"
-git pull --ff-only origin "$branch"
+git checkout -B "$branch" "origin/$branch"
 
 npm ci
 npm run build
 test -f dist/index.html
 
-sudo tar -czf "/home/ubuntu/www-html-$timestamp.tar.gz" -C /var/www html
+sudo tar -czf "/home/ubuntu/www-html-$timestamp.tar.gz" -C /var/www/html .
 sudo find "$webroot" -mindepth 1 -maxdepth 1 -exec rm -rf -- {} +
 sudo cp -a dist/. "$webroot/"
 sudo chown -R root:root "$webroot"
