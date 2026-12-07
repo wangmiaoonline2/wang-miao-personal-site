@@ -185,7 +185,7 @@ function EntryGate() {
   const choices = [
     { no: "01", title: "个人网站", en: "PERSONAL WEBSITE", text: "进入王淼的 AI 实践博客，查看文章、案例、视频与联系方式。", to: "/site", tone: "entry-card-orange", action: "进入网站" },
     { no: "02", title: "个人简历", en: "PERSONAL RESUME", text: "查看徐世杰的线上运营、新媒体运营与短视频运营履历。", to: "/resume", tone: "entry-card-blue", action: "查看简历" },
-    { no: "03", title: "抖音工作台", en: "DOUYIN WORKBENCH", text: "搭建公司账号运营工作台（2），内容运营、账号数据与短视频工作流入口正在整理中。", to: "/douyin-workbench", tone: "entry-card-yellow", action: "即将开放" },
+    { no: "03", title: "抖音工作台", en: "DOUYIN WORKBENCH", text: "进入真实内容运营工作台，管理账号、内容、分发计划与脚本生产。", to: "/maitian/", tone: "entry-card-yellow", action: "进入工作台" },
   ];
   return <main className="entry-gate">
     <div className="entry-noise"/>
