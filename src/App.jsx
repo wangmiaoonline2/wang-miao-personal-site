@@ -184,7 +184,7 @@ function EntryGate() {
   const choices = [
     { no: "01", title: "个人网站", en: "PERSONAL WEBSITE", text: "进入王淼的 AI 实践博客，查看文章、案例、视频与联系方式。", to: "/site", tone: "entry-card-orange", action: "进入网站" },
     { no: "02", title: "个人简历", en: "PERSONAL RESUME", text: "查看徐世杰的线上运营、新媒体运营与短视频运营履历。", to: "/resume", tone: "entry-card-blue", action: "查看简历" },
-    { no: "03", title: "抖音工作台", en: "DOUYIN WORKBENCH", text: "内容运营、账号数据与短视频工作流入口，正在搭建中。", to: "/douyin-workbench", tone: "entry-card-yellow", action: "即将开放" },
+    { no: "03", title: "抖音工作台", en: "DOUYIN WORKBENCH", text: "搭建公司账号运营工作台（2），内容运营、账号数据与短视频工作流入口正在整理中。", to: "/douyin-workbench", tone: "entry-card-yellow", action: "即将开放" },
   ];
   return <main className="entry-gate">
     <div className="entry-noise"/>
@@ -195,7 +195,7 @@ function EntryGate() {
   </main>;
 }
 
-function DouyinWorkbench() { return <section className="workbench-placeholder"><div className="workbench-mark">03</div><span className="eyebrow">DOUYIN WORKBENCH</span><h1>抖音工作台<br/><em>正在搭建。</em></h1><p>这里将放入账号管理、内容选题、脚本、发布和数据复盘工具。入口已经预留，后续设计完成后直接更新。</p><Link className="button primary" to="/">返回入口页 <Arrow/></Link></section> }
+function DouyinWorkbench() { return <section className="workbench-placeholder"><div className="workbench-mark">03</div><span className="eyebrow">DOUYIN WORKBENCH</span><h1>抖音工作台<br/><em>搭建公司账号运营工作台（2）</em></h1><p>当前工作台建设主题：搭建公司账号运营工作台（2）。这里后续将放入账号管理、内容选题、脚本、发布和数据复盘工具。入口已经预留，后续设计完成后直接更新。</p><Link className="button primary" to="/">返回入口页 <Arrow/></Link></section> }
 
 function NotFound() { return <section className="not-found"><span>404</span><h1>这页还在路上</h1><Link className="button primary" to="/">返回入口页</Link></section> }
 
