@@ -5,6 +5,7 @@ import videos from "../data/videos.json";
 import about from "../data/about.json";
 import contact from "../data/contact.json";
 import ResumePage from "./ResumePage";
+import DouyinWorkbench from "./DouyinWorkbench";
 
 const Arrow = ({ diagonal = false }) => <span aria-hidden="true">{diagonal ? "↗" : "→"}</span>;
 
@@ -194,8 +195,6 @@ function EntryGate() {
     <footer className="entry-footer"><span>SELECT AN ENTRY POINT</span><span>© 2026 WANG MIAO / XU SHIJIE</span></footer>
   </main>;
 }
-
-function DouyinWorkbench() { return <section className="workbench-placeholder"><div className="workbench-mark">03</div><span className="eyebrow">DOUYIN WORKBENCH</span><h1>抖音工作台<br/><em>搭建公司账号运营工作台（2）</em></h1><p>当前工作台建设主题：搭建公司账号运营工作台（2）。这里后续将放入账号管理、内容选题、脚本、发布和数据复盘工具。入口已经预留，后续设计完成后直接更新。</p><Link className="button primary" to="/">返回入口页 <Arrow/></Link></section> }
 
 function NotFound() { return <section className="not-found"><span>404</span><h1>这页还在路上</h1><Link className="button primary" to="/">返回入口页</Link></section> }
 
