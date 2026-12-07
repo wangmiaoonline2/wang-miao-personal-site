@@ -12,7 +12,7 @@ const episodes = [
   { id: "预告", title: "短视频选题与脚本拆解", date: "2026-12-12 18:00", state: "待准备", color: "orange", views: "—", note: "等待素材进入档案" },
 ];
 
-const tabs = [["board", "大屏"], ["traffic", "流量"], ["calendar", "日历"], ["convert", "转化"], ["archive", "档案"], ["system", "系统"]];
+const tabs = [["board", "大屏"], ["traffic", "流量"], ["calendar", "日历"], ["convert", "转化"], ["archive", "档案"], ["script", "视频脚本工作台"], ["system", "系统"]];
 
 function Status({ children, tone = "ok" }) { return <span className={`mt-status ${tone}`}><i />{children}</span>; }
 
@@ -44,9 +44,19 @@ function Archive() { return <section className="mt-panel mt-archive-panel"><div 
 
 function System() { return <div className="mt-page-grid"><section className="mt-panel mt-wide-panel"><span className="mt-label">系统状态</span><h2>工作台运行配置</h2><div className="mt-system-grid"><Status>演示工作台在线</Status><Status>数据本地保存</Status><Status tone="orange">真实账号待接入</Status><Status tone="blue">发布助手待连接</Status></div><div className="mt-config-row"><span>工作台名称</span><b>公司账号运营工作台</b><button>编辑</button></div><div className="mt-config-row"><span>数据模式</span><b>演示数据 / 静态展示</b><button>切换</button></div><div className="mt-config-row"><span>平台范围</span><b>抖音、B站、小红书、视频号、YouTube、X</b><button>管理</button></div></section><section className="mt-panel"><span className="mt-label">使用说明</span><h2>下一阶段</h2><p className="mt-muted">工作台已经搭好页面结构。接入真实发布和数据采集，需要在服务器或本地电脑运行麦田服务，并连接你登录好的创作者后台。</p><div className="mt-help">① 连接账号<br />② 导入一期内容<br />③ 安排分发计划<br />④ 发布后自动复盘</div></section></div>; }
 
+function ScriptWorkbench() {
+  const [template, setTemplate] = useState("口播短视频");
+  const [topic, setTopic] = useState("公司账号为什么要做内容资产");
+  const [requirements, setRequirements] = useState("面向本地企业负责人，语气真实、具体、有案例，控制在 60 秒以内。");
+  const [copied, setCopied] = useState(false);
+  const prompt = `请帮我制作一条${template}。\n\n主题：${topic}\n\n具体要求：${requirements}\n\n请输出：视频标题、3秒开头、完整口播稿、镜头建议、字幕重点、结尾行动引导。`;
+  const copyPrompt = async () => { await navigator.clipboard?.writeText(prompt); setCopied(true); setTimeout(() => setCopied(false), 1800); };
+  return <div className="mt-script-page"><section className="mt-panel mt-script-editor"><div className="mt-panel-top"><div><span className="mt-label">SCRIPT STUDIO</span><h2>视频脚本工作台</h2></div><Status tone="blue">可连接 ChatGPT</Status></div><div className="mt-script-form"><label>脚本类型<select value={template} onChange={(e) => setTemplate(e.target.value)}><option>口播短视频</option><option>剧情短视频</option><option>知识分享</option><option>直播预热视频</option><option>企业账号系列内容</option></select></label><label>视频主题<input value={topic} onChange={(e) => setTopic(e.target.value)} placeholder="输入你要讲的主题" /></label><label>创作要求<textarea value={requirements} onChange={(e) => setRequirements(e.target.value)} rows="5" /></label></div><div className="mt-script-actions"><button className="mt-outline-button" onClick={copyPrompt}>{copied ? "已复制提示词 ✓" : "复制给 GPT"}</button><a className="mt-gpt-button" href="https://chatgpt.com/" target="_blank" rel="noreferrer">打开 ChatGPT ↗</a></div></section><section className="mt-panel mt-prompt-preview"><span className="mt-label">PROMPT PREVIEW</span><h2>发送给 GPT 的工作指令</h2><pre>{prompt}</pre><p className="mt-muted">当前为安全连接方式：网站生成完整任务指令，由你在 ChatGPT 中确认并继续工作，不在网页中保存账号密码或对话内容。</p></section></div>;
+}
+
 export default function DouyinWorkbench() {
   const [tab, setTab] = useState("board");
-  const Page = useMemo(() => ({ board: Board, traffic: Traffic, calendar: Calendar, convert: Convert, archive: Archive, system: System }[tab] || Board), [tab]);
+  const Page = useMemo(() => ({ board: Board, traffic: Traffic, calendar: Calendar, convert: Convert, archive: Archive, script: ScriptWorkbench, system: System }[tab] || Board), [tab]);
   const goBack = () => { if (window.history.length > 1) window.history.back(); else window.location.href = "/"; };
-  return <div className="maitian-workbench"><div className="mt-bgfx"><i /><i /><i /></div><header className="mt-topbar"><button className="mt-back" onClick={goBack}>← 返回上一层</button><Link to="/" className="mt-logo">麦<span>田</span></Link><small>公司账号运营工作台</small><nav>{tabs.map(([id, label]) => <button className={tab === id ? "on" : ""} key={id} onClick={() => setTab(id)}>{label}</button>)}</nav><div className="mt-lights"><Status>工作台在线</Status><Status>本地演示数据</Status><span className="mt-clock">12/07 周一<br /><b>09:26</b></span></div><Link className="mt-exit" to="/">退出工作台</Link></header><main className="mt-main"><div className="mt-page-heading"><div><span className="mt-label">{tabs.find(([id]) => id === tab)?.[1] || "大屏"}</span><h1>{tab === "board" ? "内容与账号监控" : tab === "traffic" ? "流量数据" : tab === "calendar" ? "分发日历" : tab === "convert" ? "内容转化" : tab === "archive" ? "内容档案" : "系统设置"}</h1></div><span className="mt-demo-note">演示版 · 后续可接入真实数据</span></div><Page setTab={setTab} /></main></div>;
+  return <div className="maitian-workbench"><div className="mt-bgfx"><i /><i /><i /></div><header className="mt-topbar"><button className="mt-back" onClick={goBack}>← 返回上一层</button><Link to="/" className="mt-logo">麦<span>田</span></Link><small>公司账号运营工作台</small><nav>{tabs.map(([id, label]) => <button className={tab === id ? "on" : ""} key={id} onClick={() => setTab(id)}>{label}</button>)}</nav><div className="mt-lights"><Status>工作台在线</Status><Status>本地演示数据</Status><span className="mt-clock">12/07 周一<br /><b>09:26</b></span></div><Link className="mt-exit" to="/">退出工作台</Link></header><main className="mt-main"><div className="mt-page-heading"><div><span className="mt-label">{tabs.find(([id]) => id === tab)?.[1] || "大屏"}</span><h1>{tab === "board" ? "内容与账号监控" : tab === "traffic" ? "流量数据" : tab === "calendar" ? "分发日历" : tab === "convert" ? "内容转化" : tab === "archive" ? "内容档案" : tab === "script" ? "视频脚本工作台" : "系统设置"}</h1></div><span className="mt-demo-note">演示版 · 后续可接入真实数据</span></div><Page setTab={setTab} /></main></div>;
 }
